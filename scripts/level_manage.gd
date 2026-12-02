@@ -5,6 +5,7 @@ var plugin: EditorPlugin
 
 var engine_control: Control
 var window_create_level: Window = load("res://addons/Game-Level-Tools/nodes/create_level.tscn").instantiate()
+var window_create_category: Window = load("res://addons/Game-Level-Tools/nodes/create_category.tscn").instantiate()
 
 var level_base: String = "res://assets/game/loops/loop_base.tscn"
 var level_directory: String = "res://assets/game/loops/"
@@ -15,7 +16,7 @@ var categories_array: Array[String] = []
 var play: bool = false
 
 @onready var level_container: VBoxContainer = $VBoxContainer/ScrollContainer/LevelContainer
-@onready var categories_container: HBoxContainer = $VBoxContainer/CategoriesContainer
+@onready var categories_container: HBoxContainer = $VBoxContainer/ScrollContainer2/CategoriesContainer
 
 func _exit_tree() -> void:
 	engine_control = null
@@ -29,6 +30,7 @@ func _ready() -> void:
 		engine_control = EditorInterface.get_base_control()
 		$VBoxContainer/ScrollContainer/LevelContainer/AddLevel.icon = engine_control.get_theme_icon("Add","EditorIcons")
 	update_list()
+	categories_scan()
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -42,14 +44,6 @@ func verify_scene_open(node: Node) -> void:
 				)
 		else:
 			level_container.get_child(item, true).get_child(0).disabled = false
-
-func update_categories() -> void:
-	if categories_array.size() > 0:
-		categories_array.clear()
-	if categories_container.get_children(true).size() > 1:
-		for item in categories_container.get_children(true):
-			if not item.name == "AddLevel":
-				item.queue_free()
 
 func update_list() -> void:
 	if level_array.size() > 0:
@@ -96,9 +90,35 @@ func create_level(level_name: String, base: , level_path: String) -> void:
 			printerr("Failed in create new level")
 	else:
 		printerr("The ",level_path.get_file(), " is already exists")
+		
+func create_category(category_name: String) -> void:
+	DirAccess.make_dir_absolute(level_directory + category_name + "/")
+	EditorInterface.get_resource_filesystem().scan()
+	categories_scan()
+	
+func categories_scan() -> void:
+	if categories_array.size() > 0:
+		categories_array.clear()
+	if categories_container.get_children(true).size() > 1:
+		for item in categories_container.get_children(true):
+			if not item.name == "AddCategory":
+				item.queue_free()
+	for i in DirAccess.get_directories_at(level_directory):
+		categories_array.append(str(i))
+		var button: Button = Button.new()
+		button.text = i.capitalize()
+		button.pressed.connect(switch_category.bind(i))
+		categories_container.add_child(button,false,Node.INTERNAL_MODE_FRONT)
+	
+func switch_category(category_name: String) -> void:
+	print(category_name)
 
 func _on_add_level_pressed() -> void:
 	add_child(window_create_level)
 	window_create_level.level_base.text = level_base
 	window_create_level.level_path.text = level_directory
 	window_create_level.popup_centered()
+
+func _on_add_category_pressed() -> void:
+	add_child(window_create_category)
+	window_create_category.popup_centered()

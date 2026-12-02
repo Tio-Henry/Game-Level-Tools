@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dbiikjavqmpqf"]
+
+[ext_resource type="Script" uid="uid://bg4oi7bmcnpbk" path="res://addons/Game-Level-Tools/scripts/win_create_category.gd" id="1_vjbgp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_av30t"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="CreateCategory" type="Window" unique_id=1925322044]
+disable_3d = true
+oversampling_override = 1.0
+title = "Create Category"
+position = Vector2i(0, 36)
+size = Vector2i(350, 110)
+transient = true
+exclusive = true
+unresizable = true
+maximize_disabled = true
+content_scale_mode = 1
+script = ExtResource("1_vjbgp")
+
+[node name="Control" type="PanelContainer" parent="." unique_id=1737942923]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_av30t")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1592190476]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=103579252]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="CategoryName" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=2116847742]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/CategoryName" unique_id=1478272104]
+layout_mode = 2
+text = "Category Name:"
+
+[node name="LineEdit" type="LineEdit" parent="Control/MarginContainer/VBoxContainer/CategoryName" unique_id=474238296]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=1577717545]
+layout_mode = 2
+theme_override_constants/separation = 75
+alignment = 1
+
+[node name="CreateBtn" type="Button" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=879500435]
+layout_mode = 2
+disabled = true
+text = "Create"
+
+[node name="CancelBtn" type="Button" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=508880409]
+layout_mode = 2
+text = "Cancel"
+
+[connection signal="close_requested" from="." to="." method="close_window"]
+[connection signal="text_changed" from="Control/MarginContainer/VBoxContainer/CategoryName/LineEdit" to="." method="_on_level_name_text_changed"]
+[connection signal="pressed" from="Control/MarginContainer/VBoxContainer/HBoxContainer/CreateBtn" to="." method="_on_create_btn_pressed"]
+[connection signal="pressed" from="Control/MarginContainer/VBoxContainer/HBoxContainer/CancelBtn" to="." method="close_window"]
