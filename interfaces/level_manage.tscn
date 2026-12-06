@@ -48,11 +48,6 @@ vertical_scroll_mode = 0
 [node name="CategoriesContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer2" unique_id=1399827592]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="VBoxContainer/ScrollContainer2/CategoriesContainer" unique_id=2028035298]
-layout_mode = 2
-text = "Category
-"
-
 [node name="AddCategory" type="Button" parent="VBoxContainer/ScrollContainer2/CategoriesContainer" unique_id=310400257]
 layout_mode = 2
 icon = SubResource("DPITexture_vl27g")
