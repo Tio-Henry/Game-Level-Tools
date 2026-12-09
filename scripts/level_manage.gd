@@ -15,10 +15,10 @@ var categories_array: Array[String] = []
 
 var play: bool = false
 
-var actual_categories: String = ""
+var actual_category: String = ""
 
-@onready var level_container: VBoxContainer = $VBoxContainer/ScrollContainer/LevelContainer
-@onready var categories_container: HBoxContainer = $VBoxContainer/ScrollContainer2/CategoriesContainer
+@onready var categories_container: HBoxContainer = $CategoriesPanel/ScrollContainer/CategoriesContainer
+@onready var level_container: VBoxContainer = $LevelPanel/ScrollContainer/LevelContainer
 
 func _exit_tree() -> void:
 	engine_control = null
@@ -30,7 +30,7 @@ func _exit_tree() -> void:
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		engine_control = EditorInterface.get_base_control()
-		$VBoxContainer/ScrollContainer/LevelContainer/AddLevel.icon = engine_control.get_theme_icon("Add","EditorIcons")
+		$LevelPanel/ScrollContainer/LevelContainer/AddLevel.icon = engine_control.get_theme_icon("Add","EditorIcons")
 	categories_scan()
 	verify_base_dir()
 	update_list()
@@ -64,11 +64,11 @@ func update_list() -> void:
 		for item in level_container.get_children(true):
 			if not item.name == "AddLevel":
 				item.queue_free()
-	for item in DirAccess.get_files_at(level_directory + actual_categories):
-		if actual_categories == "":
+	for item in DirAccess.get_files_at(level_directory + actual_category):
+		if actual_category == "":
 			level_array.append(load(level_directory + item).instantiate())
 		else:
-			level_array.append(load(level_directory + actual_categories + "/" + item).instantiate())
+			level_array.append(load(level_directory + actual_category + "/" + item).instantiate())
 	for level in level_array:
 		var h_box: HBoxContainer = HBoxContainer.new()
 		var button_open: Button = Button.new()
@@ -118,25 +118,28 @@ func categories_scan() -> void:
 		for item in categories_container.get_children(true):
 			if not item.name == "AddCategory" or not item.name == "[NONE]":
 				item.queue_free()
+				
 	for i in DirAccess.get_directories_at(level_directory):
-		print(DirAccess.get_directories_at(level_directory + i + "/").size())
 		if DirAccess.get_directories_at(level_directory + i + "/").size() < 1 or \
 		DirAccess.get_files_at(level_directory + i + "/").size() > 0:
-			categories_array.append(str(i))
 			var button: Button = Button.new()
+			categories_array.append(str(i))
 			button.text = i.capitalize()
 			button.pressed.connect(switch_category.bind(i))
-			categories_container.add_child(button,false,Node.INTERNAL_MODE_FRONT)
+			categories_container.add_child(button, false, Node.INTERNAL_MODE_FRONT)
 		else:
 			for ii in DirAccess.get_directories_at(level_directory + i + "/"):
-				categories_array.append(str(i + "/" + ii))
 				var button: Button = Button.new()
+				categories_array.append(str(i + "/" + ii))
 				button.text = str(i + "/" + ii).capitalize()
 				button.pressed.connect(switch_category.bind(i + "/" + ii))
-				categories_container.add_child(button,false,Node.INTERNAL_MODE_FRONT)
-	
+				categories_container.add_child(button, false, Node.INTERNAL_MODE_FRONT)
+
 func switch_category(category_name: String) -> void:
-	actual_categories = category_name
+	actual_category = category_name
+	for item: Button in categories_container.get_children(true):
+		if not item.name == "AddCategory":
+			item.flat = (item.text != category_name.capitalize())
 	update_list()
 
 func _on_add_level_pressed() -> void:

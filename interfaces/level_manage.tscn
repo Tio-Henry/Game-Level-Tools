@@ -2,6 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bumvfgtlr6tnk" path="res://addons/Game-Level-Tools/scripts/level_manage.gd" id="1_wdtpb"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n8wo2"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.09638945, 0.09638945, 0.09638945, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [sub_resource type="DPITexture" id="DPITexture_vl27g"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#e0e0e0\" d=\"m7 1v6h-6v2h6v6h2v-6h6v-2h-6v-6z\"/></svg>
 "
@@ -24,8 +35,7 @@ Color(0.37254903, 1, 0.5921569, 1): Color(0.45, 0.95, 0.5, 1),
 Color(1, 0.8666667, 0.39607844, 1): Color(0.83, 0.78, 0.62, 1)
 }
 
-[node name="LevelManage" type="Control" unique_id=250175362]
-layout_mode = 3
+[node name="LevelManage" type="VBoxContainer" unique_id=805102688]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -33,40 +43,37 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wdtpb")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=805102688]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="CategoriesPanel" type="PanelContainer" parent="." unique_id=159694702]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n8wo2")
 
-[node name="ScrollContainer2" type="ScrollContainer" parent="VBoxContainer" unique_id=1042910895]
+[node name="ScrollContainer" type="ScrollContainer" parent="CategoriesPanel" unique_id=1042910895]
 layout_mode = 2
 vertical_scroll_mode = 0
 
-[node name="CategoriesContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer2" unique_id=1399827592]
+[node name="CategoriesContainer" type="HBoxContainer" parent="CategoriesPanel/ScrollContainer" unique_id=1399827592]
 layout_mode = 2
 
-[node name="AddCategory" type="Button" parent="VBoxContainer/ScrollContainer2/CategoriesContainer" unique_id=310400257]
+[node name="AddCategory" type="Button" parent="CategoriesPanel/ScrollContainer/CategoriesContainer" unique_id=310400257]
 layout_mode = 2
 icon = SubResource("DPITexture_vl27g")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=396438901]
+[node name="LevelPanel" type="PanelContainer" parent="." unique_id=19769963]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_n8wo2")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="LevelPanel" unique_id=396438901]
+layout_mode = 2
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 4
 
-[node name="LevelContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=920022064]
+[node name="LevelContainer" type="VBoxContainer" parent="LevelPanel/ScrollContainer" unique_id=920022064]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="AddLevel" type="Button" parent="VBoxContainer/ScrollContainer/LevelContainer" unique_id=344065473]
+[node name="AddLevel" type="Button" parent="LevelPanel/ScrollContainer/LevelContainer" unique_id=344065473]
 layout_mode = 2
 text = "New Level"
 icon = SubResource("DPITexture_d7kks")
-
-[connection signal="pressed" from="VBoxContainer/ScrollContainer2/CategoriesContainer/AddCategory" to="." method="_on_add_category_pressed"]
-[connection signal="pressed" from="VBoxContainer/ScrollContainer/LevelContainer/AddLevel" to="." method="_on_add_level_pressed"]
