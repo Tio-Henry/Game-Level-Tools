@@ -31,9 +31,8 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		engine_control = EditorInterface.get_base_control()
 		$LevelPanel/ScrollContainer/LevelContainer/AddLevel.icon = engine_control.get_theme_icon("Add","EditorIcons")
-	categories_scan()
-	verify_base_dir()
-	update_list()
+		EditorInterface.get_resource_filesystem().filesystem_changed.connect(categories_scan)
+		categories_scan()
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -45,7 +44,7 @@ func verify_base_dir() -> void:
 			var button: Button = Button.new()
 			button.text = "[NONE]"
 			button.pressed.connect(switch_category.bind(""))
-			categories_container.add_child(button,false,Node.INTERNAL_MODE_FRONT)
+			categories_container.add_child(button, false, Node.INTERNAL_MODE_FRONT)
 			break
 
 func verify_scene_open(node: Node) -> void:
@@ -116,9 +115,9 @@ func categories_scan() -> void:
 		categories_array.clear()
 	if categories_container.get_children(true).size() > 1:
 		for item in categories_container.get_children(true):
-			if not item.name == "AddCategory" or not item.name == "[NONE]":
+			if not item.name == "AddCategory":
 				item.queue_free()
-				
+	verify_base_dir()
 	for i in DirAccess.get_directories_at(level_directory):
 		if DirAccess.get_directories_at(level_directory + i + "/").size() < 1 or \
 		DirAccess.get_files_at(level_directory + i + "/").size() > 0:
@@ -131,15 +130,22 @@ func categories_scan() -> void:
 			for ii in DirAccess.get_directories_at(level_directory + i + "/"):
 				var button: Button = Button.new()
 				categories_array.append(str(i + "/" + ii))
-				button.text = str(i + "/" + ii).capitalize()
+				button.text = str(i.capitalize() + "/" + ii.capitalize())
 				button.pressed.connect(switch_category.bind(i + "/" + ii))
 				categories_container.add_child(button, false, Node.INTERNAL_MODE_FRONT)
+	verify_tabs_category()
+	update_list()
+
+func verify_tabs_category() -> void:
+	for item: Button in categories_container.get_children(true):
+		if not item.name == "AddCategory" and not item.text == "[NONE]":
+			item.flat = (item.text.capitalize() != actual_category.capitalize())
+		if item.text == "[NONE]":
+			item.flat = !(actual_category == "")
 
 func switch_category(category_name: String) -> void:
 	actual_category = category_name
-	for item: Button in categories_container.get_children(true):
-		if not item.name == "AddCategory":
-			item.flat = (item.text != category_name.capitalize())
+	verify_tabs_category()
 	update_list()
 
 func _on_add_level_pressed() -> void:

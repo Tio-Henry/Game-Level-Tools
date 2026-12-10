@@ -14,7 +14,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="CreateLevel" type="Window"]
+[node name="CreateLevel" type="Window" unique_id=229369094]
 disable_3d = true
 oversampling_override = 1.0
 title = "Create Level"
@@ -27,7 +27,7 @@ maximize_disabled = true
 content_scale_mode = 1
 script = ExtResource("1_av30t")
 
-[node name="Control" type="PanelContainer" parent="."]
+[node name="Control" type="PanelContainer" parent="." unique_id=677558283]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -35,58 +35,58 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_av30t")
 
-[node name="MarginContainer" type="MarginContainer" parent="Control"]
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1176909083]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=724469549]
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="LevelName" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer"]
+[node name="LevelName" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=255105002]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/LevelName"]
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/LevelName" unique_id=1732524558]
 layout_mode = 2
 text = "Level Name:"
 
-[node name="LineEdit" type="LineEdit" parent="Control/MarginContainer/VBoxContainer/LevelName"]
+[node name="LineEdit" type="LineEdit" parent="Control/MarginContainer/VBoxContainer/LevelName" unique_id=1107927025]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="LevelBase" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer"]
+[node name="LevelBase" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=44569312]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/LevelBase"]
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/LevelBase" unique_id=1973866716]
 layout_mode = 2
 text = "Level Base:"
 
-[node name="LineEdit" type="LineEdit" parent="Control/MarginContainer/VBoxContainer/LevelBase"]
+[node name="LineEdit" type="LineEdit" parent="Control/MarginContainer/VBoxContainer/LevelBase" unique_id=1706781905]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="LevelPath" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer"]
+[node name="LevelPath" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=1527673598]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/LevelPath"]
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/LevelPath" unique_id=1512125716]
 layout_mode = 2
 text = "Level Path:"
 
-[node name="LineEdit" type="LineEdit" parent="Control/MarginContainer/VBoxContainer/LevelPath"]
+[node name="LineEdit" type="LineEdit" parent="Control/MarginContainer/VBoxContainer/LevelPath" unique_id=1942598463]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=290058306]
 layout_mode = 2
 theme_override_constants/separation = 75
 alignment = 1
 
-[node name="CreateBtn" type="Button" parent="Control/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="CreateBtn" type="Button" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1363193400]
 layout_mode = 2
 disabled = true
 text = "Create"
 
-[node name="CancelBtn" type="Button" parent="Control/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="CancelBtn" type="Button" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1125675832]
 layout_mode = 2
 text = "Cancel"
 
