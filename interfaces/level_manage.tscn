@@ -77,3 +77,5 @@ size_flags_vertical = 3
 layout_mode = 2
 text = "New Level"
 icon = SubResource("DPITexture_d7kks")
+
+[connection signal="pressed" from="LevelPanel/ScrollContainer/LevelContainer/AddLevel" to="." method="_on_add_level_pressed"]

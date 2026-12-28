@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://casf0iwsorlxa"]
+[gd_scene format=3 uid="uid://casf0iwsorlxa"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f76oq"]
 content_margin_left = 0.0
@@ -12,7 +12,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="VBoxContainer" type="VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" unique_id=18475132]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -21,22 +21,22 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1683523719]
 layout_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=536882064]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_f76oq")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer" unique_id=1347964027]
 layout_mode = 2
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 4
 
-[node name="VCategory" type="VBoxContainer" parent="PanelContainer/ScrollContainer"]
+[node name="VCategory" type="VBoxContainer" parent="PanelContainer/ScrollContainer" unique_id=1332000886]
 layout_mode = 2
 size_flags_horizontal = 3

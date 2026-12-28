@@ -19,7 +19,7 @@ disable_3d = true
 oversampling_override = 1.0
 title = "Create Level"
 position = Vector2i(0, 36)
-size = Vector2i(300, 200)
+size = Vector2i(400, 270)
 transient = true
 exclusive = true
 unresizable = true
@@ -65,6 +65,17 @@ text = "Level Base:"
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="LevelCategory" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=1741649117]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/LevelCategory" unique_id=888270406]
+layout_mode = 2
+text = "Level Category:"
+
+[node name="OptionButton" type="OptionButton" parent="Control/MarginContainer/VBoxContainer/LevelCategory" unique_id=829976672]
+layout_mode = 2
+size_flags_horizontal = 3
+
 [node name="LevelPath" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=1527673598]
 layout_mode = 2
 
@@ -92,5 +103,6 @@ text = "Cancel"
 
 [connection signal="close_requested" from="." to="." method="close_window"]
 [connection signal="text_changed" from="Control/MarginContainer/VBoxContainer/LevelName/LineEdit" to="." method="_on_level_name_text_changed"]
+[connection signal="item_selected" from="Control/MarginContainer/VBoxContainer/LevelCategory/OptionButton" to="." method="_on_option_button_item_selected"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/HBoxContainer/CreateBtn" to="." method="_on_create_btn_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/HBoxContainer/CancelBtn" to="." method="close_window"]

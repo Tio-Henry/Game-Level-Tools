@@ -1,13 +1,14 @@
 @tool
 extends Control
+class_name _LevelManage
 
 var plugin: EditorPlugin
 
 var engine_control: Control
-var window_create_level: Window = load("res://addons/Game-Level-Tools/nodes/create_level.tscn").instantiate()
+var window_create_level: _WinCreateLevel = load("res://addons/Game-Level-Tools/nodes/create_level.tscn").instantiate()
 var window_create_category: Window = load("res://addons/Game-Level-Tools/nodes/create_category.tscn").instantiate()
 
-var level_base: String = "res://assets/game/loops/loop_base.tscn"
+var level_base_path: String = "res://assets/game/loops/loop_base.tscn"
 var level_directory: String = "res://assets/game/loops/"
 var level_array: Array[Node3D] = []
 
@@ -28,6 +29,7 @@ func _exit_tree() -> void:
 	level_array.clear()
 
 func _ready() -> void:
+	window_create_level.level_manage = self
 	if Engine.is_editor_hint():
 		engine_control = EditorInterface.get_base_control()
 		$LevelPanel/ScrollContainer/LevelContainer/AddLevel.icon = engine_control.get_theme_icon("Add","EditorIcons")
@@ -90,7 +92,7 @@ func open_scene(level: Node3D) -> void:
 func play_scene(level: Node3D) -> void:
 	EditorInterface.play_custom_scene(level.scene_file_path)
 	
-func create_level(level_name: String, base: , level_path: String) -> void:
+func create_level(level_name: String, level_base: String, level_path: String) -> void:
 	if not DirAccess.get_files_at(level_directory).has(level_path.get_file()): 
 		if not ResourceSaver.save(load(level_base), level_path):
 			var new_level: PackedScene = load(level_path)
@@ -150,8 +152,16 @@ func switch_category(category_name: String) -> void:
 
 func _on_add_level_pressed() -> void:
 	add_child(window_create_level)
-	window_create_level.level_base.text = level_base
+	window_create_level.level_name.text = ""
+	window_create_level.level_base.text = level_base_path
 	window_create_level.level_path.text = level_directory
+	
+	window_create_level.level_category.clear()
+	for id in range(categories_array.size()):
+		window_create_level.level_category.add_item(categories_array[id], id)
+		var idx: int = window_create_level.level_category.get_item_index(id)
+		window_create_level.level_category.set_item_metadata(idx, categories_array[id])
+	window_create_level.level_category.add_item("[NONE]")
 	window_create_level.popup_centered()
 
 func _on_add_category_pressed() -> void:

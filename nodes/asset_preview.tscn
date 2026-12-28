@@ -14,20 +14,20 @@ background_mode = 2
 sky = SubResource("Sky_ys28s")
 tonemap_mode = 2
 
-[node name="AssetPreview" type="SubViewport"]
+[node name="AssetPreview" type="SubViewport" unique_id=1130553465]
 size = Vector2i(128, 128)
 render_target_update_mode = 4
 script = ExtResource("1_yvqfu")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1690132434]
 environment = SubResource("Environment_31cyn")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=964920840]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 directional_shadow_max_distance = 1.0
 
-[node name="Node3D" type="Node3D" parent="."]
+[node name="Node3D" type="Node3D" parent="." unique_id=261356345]
 
-[node name="Camera3D" type="Camera3D" parent="Node3D"]
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=847267876]
 current = true
