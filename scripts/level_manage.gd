@@ -152,16 +152,7 @@ func switch_category(category_name: String) -> void:
 
 func _on_add_level_pressed() -> void:
 	add_child(window_create_level)
-	window_create_level.level_name.text = ""
-	window_create_level.level_base.text = level_base_path
-	window_create_level.level_path.text = level_directory
-	
-	window_create_level.level_category.clear()
-	for id in range(categories_array.size()):
-		window_create_level.level_category.add_item(categories_array[id], id)
-		var idx: int = window_create_level.level_category.get_item_index(id)
-		window_create_level.level_category.set_item_metadata(idx, categories_array[id])
-	window_create_level.level_category.add_item("[NONE]")
+	window_create_level._ready()
 	window_create_level.popup_centered()
 
 func _on_add_category_pressed() -> void:
