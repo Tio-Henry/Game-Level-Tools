@@ -2,24 +2,21 @@
 extends Control
 class_name _LevelManage
 
-var plugin: EditorPlugin
+@onready var categories_container: HBoxContainer = $CategoriesPanel/ScrollContainer/CategoriesContainer
+@onready var level_container: VBoxContainer = $LevelPanel/ScrollContainer/LevelContainer
 
 var engine_control: Control
 var window_create_level: _WinCreateLevel = load("res://addons/Game-Level-Tools/nodes/create_level.tscn").instantiate()
 var window_create_category: Window = load("res://addons/Game-Level-Tools/nodes/create_category.tscn").instantiate()
 
-var level_base_path: String = "res://assets/game/loops/loop_base.tscn"
-var level_directory: String = "res://assets/game/loops/"
+var level_base_path: String = ""
+var level_directory: String = ""
 var level_array: Array[Node3D] = []
 
 var categories_array: Array[String] = []
-
-var play: bool = false
-
 var actual_category: String = ""
 
-@onready var categories_container: HBoxContainer = $CategoriesPanel/ScrollContainer/CategoriesContainer
-@onready var level_container: VBoxContainer = $LevelPanel/ScrollContainer/LevelContainer
+var play: bool = false
 
 func _exit_tree() -> void:
 	engine_control = null
