@@ -62,11 +62,12 @@ func update_list() -> void:
 		for item in level_container.get_children(true):
 			if not item.name == "AddLevel":
 				item.queue_free()
-	for item in DirAccess.get_files_at(level_directory + actual_category):
-		if actual_category == "":
-			level_array.append(load(level_directory + item).instantiate())
-		else:
-			level_array.append(load(level_directory + actual_category + "/" + item).instantiate())
+	for item: String in DirAccess.get_files_at(level_directory + actual_category):
+		if item.get_extension() == "tscn" or item.get_extension() == "scn":
+			if actual_category == "":
+				level_array.append(load(level_directory + item).instantiate())
+			else:
+				level_array.append(load(level_directory + actual_category + "/" + item).instantiate())
 	for level in level_array:
 		var h_box: HBoxContainer = HBoxContainer.new()
 		var button_open: Button = Button.new()

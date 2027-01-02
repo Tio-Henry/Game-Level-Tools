@@ -48,6 +48,7 @@ func _enter_tree() -> void:
 	project_settings_changed.connect(update_path)
 	add_control_to_bottom_panel(dock,"Level Tools")
 	add_control_to_dock(EditorPlugin.DOCK_SLOT_LEFT_BR,level_manage)
+	update_path()
 	
 func _exit_tree() -> void:
 	remove_control_from_bottom_panel(dock)
@@ -59,7 +60,9 @@ func _exit_tree() -> void:
 	level_manage = null
 
 func update_path() -> void:
-	level_manage.level_base_path = ProjectSettings.get_setting(ps_level_base_path)
-	level_manage.level_directory = ProjectSettings.get_setting_with_override(ps_level_directory) + "/"
-	level_manage.categories_scan()
-	level_manage.update_list()
+	if level_manage.level_base_path != ProjectSettings.get_setting(ps_level_base_path) or \
+	level_manage.level_directory != str(ProjectSettings.get_setting(ps_level_directory) + "/"):
+		level_manage.level_base_path = ProjectSettings.get_setting(ps_level_base_path)
+		level_manage.level_directory = ProjectSettings.get_setting(ps_level_directory) + "/"
+		level_manage.categories_scan()
+		level_manage.update_list()
